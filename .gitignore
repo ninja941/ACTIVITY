@@ -1,0 +1,6 @@
+.env
+.tmp_saved_json/
+saved_json/
+__pycache__/
+*.pyc
+server.log

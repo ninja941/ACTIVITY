@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Procedure Extractor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card uploader">
+        <h1>PDF Procedure Extractor</h1>
+        <p class="subtitle">Upload a PDF or paste steps directly and get structured JSON.</p>
+
+        <form id="extract-form">
+          <label class="drop" for="pdf-file">
+            <input id="pdf-file" name="file" type="file" accept="application/pdf" />
+            <span id="file-label">Drop a PDF here or click to choose (optional)</span>
+          </label>
+
+          <label class="text-input">
+            Manual Steps (optional)
+            <textarea id="manual-steps" name="manual_steps" rows="6" placeholder="1. First step&#10;2. Second step&#10;3. Third step"></textarea>
+          </label>
+          <p class="input-hint">If manual steps are provided, JSON is generated directly from this field.</p>
+
+          <div class="controls">
+            <label>
+              Mode
+              <select id="mode" name="mode">
+                <option value="auto" selected>Auto detect</option>
+                <option value="recipe">Recipe</option>
+                <option value="catalog">Catalog</option>
+                <option value="assembly">Assembly</option>
+                <option value="generic">Generic</option>
+              </select>
+            </label>
+            <label class="check-input">
+              <input id="use-ai" name="use_ai" type="checkbox" checked />
+              Use AI cleanup
+            </label>
+            <button id="submit-btn" type="submit">Extract</button>
+          </div>
+        </form>
+
+        <p id="status" class="status">Waiting for input (PDF or manual steps).</p>
+      </section>
+
+      <section id="results" class="card results hidden">
+        <div class="result-head">
+          <h2>Extracted Steps</h2>
+          <div class="result-actions">
+            <button id="copy-steps" type="button" class="ghost-btn">Copy Steps</button>
+          </div>
+        </div>
+
+        <div id="meta" class="meta"></div>
+
+        <h3>Steps</h3>
+        <ol id="steps" class="steps"></ol>
+
+        <ul id="warnings" class="warnings"></ul>
+
+        <details class="debug">
+          <summary>Show Raw JSON</summary>
+          <pre id="json-preview"></pre>
+        </details>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
